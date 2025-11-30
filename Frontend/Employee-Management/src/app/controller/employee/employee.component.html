@@ -1,0 +1,61 @@
+<br/><br/><br/>
+<div class="actions">
+  <button (click)="loadEmployees()">Load All</button>
+  <button (click)="importXML()">Import XML</button>
+</div>
+
+<!-- Search -->
+<div class="search-section">
+  <input type="number" placeholder="Search by ID" [(ngModel)]="searchId">
+  <button (click)="searchById()">Search</button>
+
+  <input type="text" placeholder="Search by Name" [(ngModel)]="searchName">
+  <button (click)="searchByName()">Search</button>
+</div>
+
+<!-- Message -->
+<p *ngIf="message" class="msg">{{message}}</p>
+
+<!-- Employee Table -->
+<table class="employee-table" *ngIf="employees.length > 0">
+  <tr>
+    <th>ID</th>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Title</th>
+    <th>Division</th>
+    <th>Building</th>
+    <th>Room</th>
+    <th>Actions</th>
+  </tr>
+  <tr *ngFor="let emp of employees">
+    <td>{{emp.id}}</td>
+    <td>{{emp.firstname}}</td>
+    <td>{{emp.lastname}}</td>
+    <td>{{emp.title}}</td>
+    <td>{{emp.division}}</td>
+    <td>{{emp.building}}</td>
+    <td>{{emp.room}}</td>
+    <td>
+      <button (click)="editEmployee(emp)">Edit</button>
+      <button (click)="deleteEmployee(emp.id)">Delete</button>
+    </td>
+  </tr>
+</table>
+
+<!-- Edit Form -->
+<div *ngIf="selectedEmployee" class="edit-form">
+  <h3>Edit Employee</h3>
+  <label>First Name: <input [(ngModel)]="selectedEmployee.firstname"></label><br>
+  <label>Last Name: <input [(ngModel)]="selectedEmployee.lastname"></label><br>
+  <label>Title: <input [(ngModel)]="selectedEmployee.title"></label><br>
+  <label>Division: <input [(ngModel)]="selectedEmployee.division"></label><br>
+  <label>Building: <input [(ngModel)]="selectedEmployee.building"></label><br>
+  <label>Room: <input [(ngModel)]="selectedEmployee.room"></label><br>
+
+  <button (click)="updateEmployee()">Update</button>
+  <button (click)="selectedEmployee = null">Cancel</button>
+</div>
+<br/>
+<br/>
+<br/>

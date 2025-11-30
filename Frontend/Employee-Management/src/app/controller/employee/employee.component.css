@@ -1,0 +1,30 @@
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.employee-table, .employee-table th, .employee-table td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+
+.actions, .search-section {
+  margin-bottom: 15px;
+}
+
+.edit-form {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid gray;
+  background: #f9f9f9;
+}
+
+.msg {
+  color: green;
+  font-weight: bold;
+}
+
+
+
